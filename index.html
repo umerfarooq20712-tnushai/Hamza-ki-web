@@ -1,85 +1,297 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000">
-<title>Password Generator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Password Cards</title>
+
 <style>
-*{box-sizing:border-box} :root{color-scheme:dark} body{margin:0;background:#000;color:#eee;font:16px Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-header{position:sticky;top:0;background:#000;border-bottom:1px solid #292929;padding:12px 16px;display:flex;gap:14px;align-items:center;z-index:2}
-#menuButton{font-size:27px;color:white;background:none;border:0;padding:4px}.brand{font-size:15px}main{max-width:650px;margin:auto;padding:20px 14px}
-.hero{text-align:center;padding:22px 0 30px}.hero h1{font-weight:500;font-size:32px;margin:0 0 10px}.muted,.notice{color:#888;font-size:13px;line-height:1.6}
-.panel{border:1px solid #292929;border-radius:18px;padding:18px;margin-bottom:16px}h2{font-size:20px;font-weight:500;margin:0 0 15px}
-label{display:block;color:#bbb;font-size:13px;margin:16px 0 8px}input[type=text],input[type=password],input[type=email],input[type=number]{width:100%;min-height:47px;background:#0a0a0a;color:white;border:1px solid #333;border-radius:12px;padding:12px}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks label{display:flex;gap:8px;align-items:center;margin:5px 0}.checks input{accent-color:#eee;width:18px;height:18px}
-.btn{background:#191919;border:1px solid #383838;color:white;border-radius:30px;padding:13px 16px;min-height:45px}.light{background:#f3f3f3;color:#111}.wide{width:100%;margin-top:20px}.result{border:1px solid #303030;border-radius:14px;padding:14px;margin-top:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.hidden{display:none!important}
-footer{text-align:center;color:#666;font-size:12px;padding:18px}.screen{position:fixed;inset:0;z-index:5;background:#000;overflow:auto;padding:16px}.top{display:flex;gap:12px;align-items:center;margin-bottom:20px}.back{background:none;color:white;border:0;font-size:25px;padding:8px}.content{max-width:580px;margin:auto}.menuitem{width:100%;text-align:left;background:#101010;color:white;border:1px solid #303030;border-radius:13px;padding:17px;margin:6px 0}.menuitem small{display:block;color:#888;margin-top:6px}.notice{margin:10px 0 18px}.msg{font-size:13px;line-height:1.6;margin-top:14px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{border:1px solid #333;border-radius:12px;padding:8px;overflow:hidden}.photo img{width:100%;height:145px;object-fit:cover}.photo button{width:100%;margin-top:8px}.filelabel{display:block;text-align:center;padding:14px;border:1px solid #444;border-radius:12px;margin:14px 0}.dots{display:grid;grid-template-columns:repeat(3,60px);justify-content:center;gap:16px;margin:30px}.dot{height:58px;border:2px solid #666;background:#111;border-radius:50%}.dot.sel{background:#eee}
-</style></head>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #ffffff;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 480px;
+  margin: 45px auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 27px;
+  color: #222;
+  margin-bottom: 30px;
+}
+
+.email {
+  font-size: 19px;
+  font-weight: bold;
+  color: #1685db;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: bold;
+  color: #249c55;
+  margin-bottom: 30px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 12px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #e5e5e5;
+  border-radius: 13px;
+  background: #fafafa;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 18px;
+}
+
+input:focus {
+  border-color: #f39a35;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #f39a35;
+  color: white;
+  border: none;
+  border-radius: 13px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+.message {
+  font-size: 13px;
+  margin-top: 15px;
+  color: #249c55;
+}
+
+.gallery-title {
+  margin-top: 55px;
+  font-size: 22px;
+  border-bottom: 2px solid #eeeeee;
+  padding-bottom: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  border: 2px solid #e9e9e9;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  overflow-wrap: anywhere;
+}
+
+.card-top {
+  color: #1685db;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.card-name {
+  color: #249c55;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.card-password {
+  color: #222;
+  background: #f5f5f5;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.card-date {
+  color: #999;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.empty {
+  color: #999;
+  font-size: 14px;
+  padding: 20px;
+}
+
+</style>
+</head>
+
 <body>
-<header><button id="menuButton" aria-label="Open menu">☰</button><div class="brand">Password Generator <span class="muted">· Tools</span></div></header>
-<main><div class="hero"><h1>Password Generator</h1><strong>Generate a new password</strong><p class="muted">Generate strong passwords whenever you need.</p></div>
-<section class="panel"><h2>Password Generator</h2><label for="length">Password length (8–64)</label><input id="length" type="number" min="8" max="64" value="20">
-<div class="checks"><label><input id="upper" type="checkbox" checked> Uppercase letters</label><label><input id="lower" type="checkbox" checked> Lowercase letters</label><label><input id="numbers" type="checkbox" checked> Numbers</label><label><input id="symbols" type="checkbox" checked> Symbols</label></div>
-<button class="btn light wide" id="generate">Generate New Password</button><div class="result"><div class="muted" id="status">Your password will appear here.</div><label class="hidden" for="output">Generated password</label><input id="output" type="text" readonly placeholder="Generated password"><div class="actions"><button class="btn" id="copy">Copy Password</button><button class="btn" id="again">Generate Again</button></div></div></section></main>
-<footer>Minimal black interface · Local browser storage</footer>
 
-<section class="screen hidden" id="menu"><div class="top"><button class="back" data-close="menu">←</button><h2>Tools Menu</h2></div><div class="content">
-<button class="menuitem" id="goChange">Change Password<small>Website demo password settings</small></button>
-<button class="menuitem" id="goVault">🔒 Secret Picture Vault<small>Open your saved pictures</small></button>
-<button class="menuitem" id="goPattern">3×3 Pattern Lock<small>Set or unlock your pattern</small></button></div></section>
+<div class="container">
 
-<section class="screen hidden" id="change"><div class="top"><button class="back" data-close="change">←</button><h2>Change Password</h2></div><div class="content panel">
-<p class="notice">This changes only a password stored by this website. It does not change your real Gmail/Google account password.</p>
-<label for="email">Account email</label><input id="email" type="email" value="heoxygaming101@gmail.com">
-<label for="old">Current website password (leave blank the first time)</label><input id="old" type="password">
-<label for="newpass">New password</label><input id="newpass" type="password">
-<label for="confirm">Confirm new password</label><input id="confirm" type="password">
-<button class="btn light wide" id="changeBtn">Change Password</button><div class="msg" id="changeMsg"></div></div></section>
+  <h1>Enter Password</h1>
 
-<section class="screen hidden" id="success"><div class="top"><button class="back" data-close="success">←</button><h2>Success</h2></div><div class="content panel"><h2>✓ Password changed successfully</h2><p class="notice" id="successText">heoxygaming101@gmail.com</p><button class="btn light wide" id="done">Done</button></div></section>
+  <div class="email">
+    heoxygaming101@gmail.com
+  </div>
 
-<section class="screen hidden" id="vaultLogin"><div class="top"><button class="back" data-close="vaultLogin">←</button><h2>Secret Picture Vault</h2></div><div class="content panel"><p class="notice">Enter your vault passkey.</p><label for="passkey">Passkey</label><input id="passkey" type="password"><button class="btn light wide" id="unlock">Unlock Vault</button><div class="msg" id="vaultMsg"></div></div></section>
+  <div class="name">
+    Hafiz shafique
+  </div>
 
-<section class="screen hidden" id="vault"><div class="top"><button class="back" data-close="vault">←</button><h2>Your Pictures</h2></div><div class="content panel"><p class="notice">Pictures are stored in this browser on this device.</p><label class="filelabel" for="files">＋ Add Pictures</label><input id="files" class="hidden" type="file" accept="image/*" multiple><div id="gallery" class="gallery"></div><p class="msg" id="galleryMsg"></p></div></section>
+  <div class="subtitle">
+    Enter your password
+  </div>
 
-<section class="screen hidden" id="pattern"><div class="top"><button class="back" data-close="pattern">←</button><h2>3×3 Pattern Lock</h2></div><div class="content panel"><p class="notice" id="patternInfo"></p><div class="dots" id="dots"><button class="dot" data-i="0" aria-label="Dot 1" type="button"></button><button class="dot" data-i="1" aria-label="Dot 2" type="button"></button><button class="dot" data-i="2" aria-label="Dot 3" type="button"></button><button class="dot" data-i="3" aria-label="Dot 4" type="button"></button><button class="dot" data-i="4" aria-label="Dot 5" type="button"></button><button class="dot" data-i="5" aria-label="Dot 6" type="button"></button><button class="dot" data-i="6" aria-label="Dot 7" type="button"></button><button class="dot" data-i="7" aria-label="Dot 8" type="button"></button><button class="dot" data-i="8" aria-label="Dot 9" type="button"></button></div><button class="btn light wide" id="patternConfirm">Confirm Pattern</button><button class="btn wide" id="patternClear">Clear Selection</button><button class="btn wide" id="patternReset">Reset Saved Pattern</button><div class="msg" id="patternMsg"></div></div></section>
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter your password..."
+    autocomplete="off"
+  >
+
+  <button id="saveButton">
+    Save Password
+  </button>
+
+  <div class="message" id="message"></div>
+
+  <h2 class="gallery-title">Gallery</h2>
+
+  <div class="gallery" id="gallery">
+    <div class="empty">No password cards saved yet.</div>
+  </div>
+
+</div>
 
 <script>
-(()=> {
-const $=id=>document.getElementById(id), show=id=>$(id).classList.remove('hidden'), hide=id=>$(id).classList.add('hidden');
-function openScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.add('hidden'));show(id)}
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hide(b.dataset.close)));
-$('menuButton').addEventListener('click',()=>openScreen('menu'));
-$('goChange').addEventListener('click',()=>openScreen('change'));
-$('goVault').addEventListener('click',()=>{ $('passkey').value='';$('vaultMsg').textContent='';openScreen('vaultLogin')});
-$('goPattern').addEventListener('click',()=>{openScreen('pattern');clearDots();updatePatternInfo()});
-$('done').addEventListener('click',()=>openScreen('menu'));
 
-function rand(n){if(crypto&&crypto.getRandomValues){let a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}return Math.floor(Math.random()*n)}
-function generate(){let groups=[];if($('upper').checked)groups.push('ABCDEFGHJKLMNPQRSTUVWXYZ');if($('lower').checked)groups.push('abcdefghijkmnopqrstuvwxyz');if($('numbers').checked)groups.push('23456789');if($('symbols').checked)groups.push('!@#$%&*_-+=?');if(!groups.length){$('status').textContent='Select at least one character type.';return}let len=Math.max(8,Math.min(64,parseInt($('length').value)||20));$('length').value=len;let pool=groups.join(''),out=groups.map(g=>g[rand(g.length)]);while(out.length<len)out.push(pool[rand(pool.length)]);for(let i=out.length-1;i>0;i--){let j=rand(i+1);[out[i],out[j]]=[out[j],out[i]]}$('output').value=out.join('');$('status').textContent='Password generated.'}
-$('generate').addEventListener('click',generate);$('again').addEventListener('click',generate);
-$('copy').addEventListener('click',async()=>{let v=$('output').value;if(!v){$('status').textContent='Generate a password first.';return}try{if(navigator.clipboard&&isSecureContext)await navigator.clipboard.writeText(v);else{$('output').select();if(!document.execCommand('copy'))throw Error()}$('status').textContent='Password copied!'}catch(e){$('output').select();$('status').textContent='Password selected. Use your browser copy command.'}});
+const passwordInput = document.getElementById("password");
+const saveButton = document.getElementById("saveButton");
+const gallery = document.getElementById("gallery");
+const message = document.getElementById("message");
 
-const key='pg_demo_password_v1';
-$('changeBtn').addEventListener('click',()=>{let email=$('email').value.trim(),old=$('old').value,nw=$('newpass').value,cf=$('confirm').value,msg=$('changeMsg');if(!email.includes('@')){msg.textContent='Enter a valid email.';return}if(nw.length<8){msg.textContent='New password must be at least 8 characters.';return}if(nw!==cf){msg.textContent='Passwords do not match.';return}let saved=localStorage.getItem(key)||'';if(saved&&old!==saved){msg.textContent='Current website password is incorrect.';return}if(!saved&&old){msg.textContent='No password set yet. Leave current password blank.';return}localStorage.setItem(key,nw);$('successText').textContent='Website password updated for '+email;['old','newpass','confirm'].forEach(id=>$(id).value='');openScreen('success')});
+const STORAGE_KEY = "password_picture_cards_v1";
 
-const allowed=['umer','inshal','TNUSHAI','tnushai','Inshii'];let db;
-function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open('PGPictureVault',1);r.onupgradeneeded=()=>{let database=r.result;if(!database.objectStoreNames.contains('photos'))database.createObjectStore('photos',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
-function allPhotos(){return new Promise((resolve,reject)=>{let t=db.transaction('photos','readonly');let r=t.objectStore('photos').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function savePhoto(p){return new Promise((resolve,reject)=>{let t=db.transaction('photos','readwrite');t.objectStore('photos').add(p);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-function delPhoto(id){return new Promise((resolve,reject)=>{let t=db.transaction('photos','readwrite');t.objectStore('photos').delete(id);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
-$('unlock').addEventListener('click',async()=>{if(!allowed.includes($('passkey').value)){$('vaultMsg').textContent='Incorrect passkey.';return}try{await openDB();await render();openScreen('vault')}catch(e){$('vaultMsg').textContent='Could not open picture storage in this browser.'}});
-$('passkey').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
-$('files').addEventListener('change',async e=>{try{for(let f of e.target.files)if(f.type.startsWith('image/'))await savePhoto({name:f.name,blob:f});await render();$('galleryMsg').textContent='Pictures saved on this device.'}catch(err){$('galleryMsg').textContent='Could not save pictures; check storage space.'}e.target.value=''});
-async function render(){let g=$('gallery');g.replaceChildren();let photos=await allPhotos();if(!photos.length){g.textContent='No pictures saved yet.';return}for(let p of photos){let card=document.createElement('div');card.className='photo';let img=document.createElement('img'),url=URL.createObjectURL(p.blob);img.src=url;img.alt=p.name;img.onload=()=>URL.revokeObjectURL(url);let name=document.createElement('p');name.className='muted';name.textContent=p.name;let b=document.createElement('button');b.className='btn';b.textContent='Delete';b.addEventListener('click',async()=>{if(confirm('Delete this picture?')){await delPhoto(p.id);render()}});card.append(img,name,b);g.append(card)}}
+let cards = [];
 
-const pkey='pg_pattern_v1';let chosen=[],first=null;
-function clearDots(){chosen=[];document.querySelectorAll('.dot').forEach(d=>d.classList.remove('sel'))}
-function updatePatternInfo(){$('patternInfo').textContent=localStorage.getItem(pkey)?'Tap your saved pattern dots, then Confirm Pattern to unlock.':'Choose at least 4 dots, confirm, then repeat the same pattern to save.'}
-document.querySelectorAll('.dot').forEach(b=>b.addEventListener('click',()=>{let i=+b.dataset.i;if(!chosen.includes(i)){chosen.push(i);b.classList.add('sel')}}));
-$('patternClear').addEventListener('click',()=>{clearDots();$('patternMsg').textContent='Selection cleared.'});
-$('patternConfirm').addEventListener('click',()=>{let msg=$('patternMsg');if(chosen.length<4){msg.textContent='Choose at least 4 dots first.';return}let val=chosen.join('-'),saved=localStorage.getItem(pkey);if(saved){if(val===saved){msg.textContent='Pattern unlocked.';setTimeout(()=>openScreen('menu'),500)}else msg.textContent='Incorrect pattern. Try again.'}else if(first===null){first=val;msg.textContent='Now draw the same pattern again and confirm.'}else if(first===val){localStorage.setItem(pkey,val);first=null;msg.textContent='Pattern saved successfully.';updatePatternInfo()}else{first=null;msg.textContent='Patterns did not match. Start again.'}clearDots()});
-$('patternReset').addEventListener('click',()=>{if(confirm('Remove the saved pattern from this browser?')){localStorage.removeItem(pkey);first=null;clearDots();updatePatternInfo();$('patternMsg').textContent='Saved pattern removed.'}});
-})();
+try {
+  cards = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  if (!Array.isArray(cards)) cards = [];
+} catch {
+  cards = [];
+}
+
+function renderGallery() {
+
+  gallery.replaceChildren();
+
+  if (cards.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No password cards saved yet.";
+    gallery.appendChild(empty);
+    return;
+  }
+
+  cards.forEach(card => {
+
+    const box = document.createElement("div");
+    box.className = "card";
+
+    const email = document.createElement("div");
+    email.className = "card-top";
+    email.textContent = "heoxygaming101@gmail.com";
+
+    const name = document.createElement("div");
+    name.className = "card-name";
+    name.textContent = "Hafiz shafique";
+
+    const pass = document.createElement("div");
+    pass.className = "card-password";
+    pass.textContent = card.password;
+
+    const date = document.createElement("div");
+    date.className = "card-date";
+    date.textContent = new Date(card.date).toLocaleString();
+
+    box.append(email, name, pass, date);
+    gallery.appendChild(box);
+
+  });
+
+}
+
+saveButton.addEventListener("click", () => {
+
+  const password = passwordInput.value;
+
+  if (!password.trim()) {
+    message.style.color = "#e04444";
+    message.textContent = "Please enter a password.";
+    return;
+  }
+
+  const newCard = {
+    password: password,
+    date: Date.now()
+  };
+
+  cards.unshift(newCard);
+
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(cards)
+    );
+
+    renderGallery();
+
+    passwordInput.value = "";
+    message.style.color = "#249c55";
+    message.textContent = "Password card saved successfully!";
+
+  } catch (error) {
+
+    cards.shift();
+
+    message.style.color = "#e04444";
+    message.textContent = "Storage full. Could not save card.";
+
+  }
+
+});
+
+renderGallery();
+
 </script>
-</body></html>
+
+</body>
+</html>
